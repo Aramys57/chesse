@@ -4,11 +4,15 @@ Etapa 1 hecha (31/12/2026), a la espera del OK para seguir. No se pasa a la etap
 
 ## Etapas
 
-1. Tablero, partida libre con niveles y app instalable. **Hecha, falta publicar y probar en el celu.**
+1. Tablero, partida libre con niveles y app instalable. **Hecha, falta probarla en el celu.**
 2. Partida guiada, partida con red, botón de ayuda e hilo de la partida.
 3. Devolución final y registro de errores.
 4. Lecciones 1 a 4 y Situaciones.
 5. Resto de las lecciones, aperturas, estilos y progreso con plan adaptado.
+
+## Dónde está publicada
+
+https://aramys57.github.io/chesse/ (GitHub Pages). Cada subida a `main` corre las pruebas y, si pasan, la publica sola.
 
 ## Decisiones
 
