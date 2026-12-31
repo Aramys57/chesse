@@ -35,7 +35,7 @@ Todo gira alrededor de una sola rutina: qué cambió, si hay algo urgente, cuál
 - `node pruebas/recorrido.ts`: usa la app en Chrome como una persona (primero hay que compilar). Con un nombre atrás corre solo esa parte, por ejemplo `guiada` o `red,pasar`.
 - `node pruebas/capturas.mjs`: saca fotos de todas las pantallas en `.tmp/capturas`.
 - `node pruebas/torneo.ts 30 referencia`: hace jugar a los niveles entre ellos y mide sus errores.
-- `node pruebas/armar/situaciones.ts` y `node pruebas/armar/juntar.ts`: vuelven a generar las situaciones.
+- `node pruebas/armar/bajar.mjs`, `node pruebas/armar/situaciones.ts` (uno por tipo) y `node pruebas/armar/juntar.ts`: vuelven a generar las situaciones.
 - `node pruebas/servidor.mjs`: abre lo compilado en `http://localhost:4180/chesse/`.
 
 ## Licencia
