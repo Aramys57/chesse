@@ -1,44 +1,55 @@
 import { useState } from 'react'
 import type { Color } from '../ajedrez/reglas.ts'
-import { Volver } from '../componentes/Iconos.tsx'
+import { Barra } from '../componentes/Escena.tsx'
 import { Pieza } from '../componentes/Piezas.tsx'
-import type { Ajustes, Partida } from '../datos/almacen.ts'
+import { partidaNueva } from '../datos/almacen.ts'
+import { useDatos } from '../datos/contexto.tsx'
 import { motorPartidaNueva } from '../motor/motor.ts'
 import { NIVELES } from '../motor/niveles.ts'
 import { ir, reemplazar } from '../rutas.ts'
 
-interface Props {
-  ajustes: Ajustes
-  cambiarAjustes: (c: Partial<Ajustes>) => void
-  enCurso: Partida | null
-  empezar: (p: Partida) => void
-}
-
+const MODOS = [
+  { id: 'guiada', nombre: 'Partida guiada', detalle: 'Te hago las preguntas de la rutina en los momentos que importan.' },
+  { id: 'red', nombre: 'Partida con red', detalle: 'Jugás normal. Solo te freno si estás por cometer un error grave.' },
+  { id: 'libre', nombre: 'Partida libre', detalle: 'Sin ayuda y sin deshacer, como en una partida de verdad.' },
+] as const
 const COLORES = [
   { id: 'w', nombre: 'Blancas', detalle: 'Empezás vos' },
   { id: 'b', nombre: 'Negras', detalle: 'Empieza el rival' },
   { id: 'azar', nombre: 'Al azar', detalle: 'Sale sorteado' },
 ] as const
 
-export function Nueva({ ajustes, cambiarAjustes, enCurso, empezar }: Props) {
+export function Nueva() {
+  const { ajustes, cambiarAjustes, partida, cambiarPartida } = useDatos()
+  const [modo, setModo] = useState(ajustes.ultimoModo)
   const [nivel, setNivel] = useState(ajustes.ultimoNivel)
   const [color, setColor] = useState(ajustes.ultimoColor)
 
   const jugar = () => {
     const yo: Color = color === 'azar' ? (Math.random() < 0.5 ? 'w' : 'b') : color
-    cambiarAjustes({ ultimoNivel: nivel, ultimoColor: color })
+    cambiarAjustes({ ultimoNivel: nivel, ultimoColor: color, ultimoModo: modo })
     motorPartidaNueva()
-    empezar({ id: crypto.randomUUID(), version: 1, modo: 'libre', yo, nivel, inicio: new Date().toISOString(), jugadas: [], final: null, descuidos: [] })
+    cambiarPartida(partidaNueva({ modo, yo, nivel }))
     reemplazar('partida')
   }
 
   return (
     <main className="nueva">
-      <header className="barra">
-        <button className="icono" onClick={() => ir('')} aria-label="Volver al inicio"><Volver /></button>
-        <h1>Partida libre</h1>
-      </header>
-      <p className="bajada">Jugás sin ayuda y sin deshacer, como en una partida de verdad. No hay reloj: pensá tranquilo.</p>
+      <Barra titulo="Jugar" volver={() => ir('')} />
+
+      <fieldset>
+        <legend>¿Cuánta ayuda querés?</legend>
+        <div className="modos">
+          {MODOS.map((m) => (
+            <label key={m.id} className="opcion">
+              <input type="radio" name="modo" checked={modo === m.id} onChange={() => setModo(m.id)} />
+              <strong>{m.nombre}</strong>
+              <span className="tenue">{m.detalle}</span>
+            </label>
+          ))}
+        </div>
+        <p className="tenue nota">No hay reloj en ninguna. Al final, todas tienen devolución.</p>
+      </fieldset>
 
       <fieldset>
         <legend>¿Con qué piezas?</legend>
@@ -74,7 +85,7 @@ export function Nueva({ ajustes, cambiarAjustes, enCurso, empezar }: Props) {
       </fieldset>
 
       <div className="accion-fija">
-        {enCurso && !enCurso.final && <p className="tenue">Se borra la partida que tenías sin terminar.</p>}
+        {partida && !partida.final && <p className="tenue">Se borra la partida que tenías sin terminar.</p>}
         <button className="boton grande principal" onClick={jugar}>Empezar</button>
       </div>
     </main>

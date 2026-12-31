@@ -1,6 +1,9 @@
-import type { ReactNode } from 'react'
-import { Volver } from '../componentes/Iconos.tsx'
-import type { Ajustes } from '../datos/almacen.ts'
+import { type ReactNode, useState } from 'react'
+import { Dialogo } from '../componentes/Dialogo.tsx'
+import { Barra } from '../componentes/Escena.tsx'
+import { PasarDatos } from '../componentes/PasarDatos.tsx'
+import { type Ajustes, borrarTodo } from '../datos/almacen.ts'
+import { useDatos } from '../datos/contexto.tsx'
 import { ir } from '../rutas.ts'
 
 interface Props { ajustes: Ajustes; cambiar: (c: Partial<Ajustes>) => void }
@@ -47,14 +50,28 @@ export function Controles({ ajustes, cambiar }: Props) {
   )
 }
 
-export function PantallaAjustes(p: Props) {
+export function PantallaAjustes() {
+  const { ajustes, cambiarAjustes } = useDatos()
+  const [borrar, setBorrar] = useState(false)
   return (
     <main className="ajustes">
-      <header className="barra">
-        <button className="icono" onClick={() => ir('')} aria-label="Volver al inicio"><Volver /></button>
-        <h1>Ajustes</h1>
-      </header>
-      <Controles {...p} />
+      <Barra titulo="Ajustes" volver={() => ir('')} />
+      <Controles ajustes={ajustes} cambiar={cambiarAjustes} />
+      <PasarDatos />
+      <section className="pasar">
+        <h2>Empezar de cero</h2>
+        <p>Borra tus partidas y tu progreso de este equipo. Los ajustes quedan.</p>
+        <button className="boton" onClick={() => setBorrar(true)}>Borrar mis datos</button>
+      </section>
+      {borrar && (
+        <Dialogo titulo="¿Borrar tus datos?" alCerrar={() => setBorrar(false)}>
+          <p>Se borran todas las partidas y todo el progreso de este equipo. No se puede deshacer. Si los querés conservar, primero guardá un archivo.</p>
+          <div className="dos">
+            <button className="boton peligro" onClick={() => void borrarTodo().then(() => { ir(''); location.reload() })}>Borrar todo</button>
+            <button className="boton principal" onClick={() => setBorrar(false)}>No, dejarlos</button>
+          </div>
+        </Dialogo>
+      )}
     </main>
   )
 }

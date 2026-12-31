@@ -6,6 +6,7 @@ const PARTES = [
   { que: 'Reglas', quien: 'chess.js, de Jeff Hlywa', licencia: 'BSD de 2 cláusulas', url: 'https://github.com/jhlywa/chess.js' },
   { que: 'Tablero', quien: 'chessground, de Lichess', licencia: 'GPL 3 o posterior', url: 'https://github.com/lichess-org/chessground' },
   { que: 'Dibujo de las piezas', quien: 'Colin M.L. Burnett', licencia: 'GPL 2 o posterior', url: 'https://en.wikipedia.org/wiki/User:Cburnett' },
+  { que: 'Posiciones de las situaciones', quien: 'Base abierta de ejercicios de Lichess', licencia: 'CC0: libres, sin condiciones', url: 'https://database.lichess.org/#puzzles' },
   { que: 'Letras', quien: 'Hanken Grotesk y Bricolage Grotesque', licencia: 'SIL Open Font License', url: 'https://openfontlicense.org' },
   { que: 'Pantallas', quien: 'React, de Meta', licencia: 'MIT', url: 'https://github.com/facebook/react' },
 ]
@@ -33,7 +34,7 @@ export function Acerca() {
         ))}
       </ul>
       <h2>Tus datos</h2>
-      <p>Las partidas y los ajustes quedan solo en este equipo. Chesse no los manda a ningún lado.</p>
+      <p>Las partidas, el progreso y los ajustes quedan solo en este equipo. Chesse no los manda a ningún lado. Para llevarlos a otro equipo, guardá un archivo desde Ajustes.</p>
       <p className="tenue">Versión {__VERSION__}</p>
     </main>
   )

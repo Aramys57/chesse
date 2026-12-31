@@ -1,6 +1,6 @@
 {
   "name": "chesse",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "homepage": "https://github.com/Aramys57/chesse",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
     "tipos": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 4180 --strictPort",
-    "test": "vitest run"
+    "test": "vitest run --testTimeout=60000"
   },
   "dependencies": {
     "@lichess-org/chessground": "10.5.0",

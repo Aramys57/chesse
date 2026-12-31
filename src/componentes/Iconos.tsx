@@ -16,6 +16,12 @@ export const Cerrar = svg(<path d="M6 6l12 12M18 6L6 18" />)
 export const Bajar = svg(<path d="M12 4v11M12 15l-4.5-4.5M12 15l4.5-4.5M5 20h14" />)
 export const Tilde = svg(<path d="M5 12.5l4.5 4.5L19 7.5" />)
 
+export const Foco = svg(<><path d="M9 17.5h6M10 20.5h4" /><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2v1h5v-1c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3.5z" /></>)
+export const Libro = svg(<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13" />)
+export const Blanco = svg(<><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4" /><path d="M12 12h.01" /></>)
+export const Camino = svg(<><circle cx="6" cy="19" r="2" /><circle cx="18" cy="5" r="2" /><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7" /></>)
+export const Barras = svg(<path d="M5 20V12M12 20V5M19 20v-6" />)
+
 /** La marca: un peón que piensa en ajedrez. Es el mismo dibujo del ícono de la app. */
 export const Marca = () => (
   <svg viewBox="0 0 100 100" width="100" height="100" aria-hidden="true" className="marca">

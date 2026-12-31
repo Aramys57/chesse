@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { armar, type Color } from '../ajedrez/reglas.ts'
-import { Ajuste, Bajar, Marca, Tilde } from '../componentes/Iconos.tsx'
+import { Hoy } from '../componentes/Hoy.tsx'
+import { Ajuste, Bajar, Barras, Blanco, Camino, Libro, Marca, Tilde } from '../componentes/Iconos.tsx'
 import { Tablero } from '../componentes/Tablero.tsx'
 import { leerPartidas, type Partida } from '../datos/almacen.ts'
+import { useDatos } from '../datos/contexto.tsx'
 import { estaInstalada, useInstalar } from '../instalar.ts'
 import { NIVELES } from '../motor/niveles.ts'
 import { ir } from '../rutas.ts'
@@ -18,8 +20,16 @@ export const jugadasDe = (n: number) => {
   return `${j} ${j === 1 ? 'jugada' : 'jugadas'}`
 }
 
-export function Inicio({ partida }: { partida: Partida | null }) {
-  const [anteriores, setAnteriores] = useState<Partida[]>([])
+const MENU = [
+  { ruta: 'situaciones', nombre: 'Situaciones', que: 'Posiciones para resolver pensando', Icono: Blanco },
+  { ruta: 'lecciones', nombre: 'Lecciones', que: 'Una idea corta y a usarla', Icono: Libro },
+  { ruta: 'aperturas', nombre: 'Aperturas y estilos', que: 'Cómo salir y qué busca cada lado', Icono: Camino },
+  { ruta: 'progreso', nombre: 'Mi progreso', que: 'Qué te sale y qué te cuesta', Icono: Barras },
+]
+
+export function Inicio() {
+  const { partida } = useDatos()
+  const [anteriores, setAnteriores] = useState<Partida[] | null>(null)
   const [todas, setTodas] = useState(false)
   const [sinRed, setSinRed] = useState(false)
   const instalar = useInstalar()
@@ -31,8 +41,8 @@ export function Inicio({ partida }: { partida: Partida | null }) {
     void navigator.serviceWorker?.getRegistration().then((r) => setSinRed(Boolean(r?.active)))
   }, [])
 
-  const juego = enCurso && armar(enCurso.jugadas)
-  const visibles = todas ? anteriores : anteriores.slice(0, 4)
+  const juego = enCurso && armar(enCurso.jugadas, enCurso.fen)
+  const visibles = todas ? (anteriores ?? []) : (anteriores ?? []).slice(0, 3)
 
   return (
     <main className="inicio">
@@ -52,6 +62,7 @@ export function Inicio({ partida }: { partida: Partida | null }) {
         </section>
       )}
 
+      <div className="lado">
       {enCurso && juego && (
         <button className="seguir" onClick={() => ir('partida')}>
           <Tablero soloMirar fen={juego.fen()} abajo={enCurso.yo} turno={juego.turn() as Color} coordenadas={false} etiqueta="Tu partida en curso" />
@@ -67,7 +78,17 @@ export function Inicio({ partida }: { partida: Partida | null }) {
         {enCurso ? 'Empezar otra partida' : 'Jugar'}
       </button>
 
-      {anteriores.length > 0 && (
+      {anteriores && <Hoy partidas={anteriores} />}
+
+      </div>
+      <div className="lado">
+      <ul className="menu con-icono">
+        {MENU.map(({ ruta, nombre, que, Icono }) => (
+          <li key={ruta}><button onClick={() => ir(ruta)}><Icono /><strong>{nombre}</strong><span>{que}</span></button></li>
+        ))}
+      </ul>
+
+      {anteriores && anteriores.length > 0 && (
         <section>
           <h2>Tus partidas</h2>
           <ul className="partidas">
@@ -76,7 +97,7 @@ export function Inicio({ partida }: { partida: Partida | null }) {
                 <button onClick={() => ir(`repaso/${p.id}`)}>
                   <strong className={`r-${resultadoCorto(p).toLowerCase()}`}>{resultadoCorto(p)}</strong>
                   <span>contra {NIVELES[p.nivel - 1].nombre}, nivel {p.nivel}</span>
-                  <span className="tenue">{fecha(p.fin!)}, {jugadasDe(p.jugadas.length)}</span>
+                  <span className="tenue">{fecha(p.fin!)}, {jugadasDe(p.jugadas.length)}{p.devolucion ? '' : p.jugadas.length >= 8 ? '. Falta ver la devolución' : ''}</span>
                 </button>
               </li>
             ))}
@@ -86,6 +107,8 @@ export function Inicio({ partida }: { partida: Partida | null }) {
           )}
         </section>
       )}
+
+      </div>
 
       {!estaInstalada() && (instalar || sinRed || reciente) && (
         <section className="instalar">

@@ -20,13 +20,15 @@ export function Jugadas({ historial, vista, ver }: Props) {
         <span className="corto">{enCorto(m.san)}</span>
       </button>
     )
+  // Si la posición arranca con las negras, la primera fila queda con el lugar de las blancas vacío.
+  const corre = historial[0].color === 'b' ? 1 : 0
   return (
     <ol className="jugadas">
-      {Array.from({ length: Math.ceil(historial.length / 2) }, (_, i) => (
+      {Array.from({ length: Math.ceil((historial.length + corre) / 2) }, (_, i) => (
         <li key={i}>
           <span className="n">{i + 1}</span>
-          {boton(historial[2 * i], 2 * i + 1)}
-          {boton(historial[2 * i + 1], 2 * i + 2)}
+          {corre === 1 && i === 0 ? <span /> : boton(historial[2 * i - corre], 2 * i + 1 - corre)}
+          {boton(historial[2 * i + 1 - corre], 2 * i + 2 - corre)}
         </li>
       ))}
     </ol>

@@ -34,6 +34,7 @@ export function canalNode(): Canal {
         resto = lineas.pop()!
         for (const l of lineas) fn(l)
       }),
+    alFallar: (fn) => void hijo.on('exit', () => fn(new Error('El motor se cerró solo'))),
     cerrar: () => void hijo.kill(),
   }
 }
